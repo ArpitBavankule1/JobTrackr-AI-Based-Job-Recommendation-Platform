@@ -80,6 +80,6 @@ Notification system for job alerts
 Arpit Ashokrao Bavankule
 📧 arpitbavankule03@gmail.com
 
-🔗 LinkedIn
+🔗 LinkedIn:www.linkedin.com/in/arpit-bavankule-184018311
 
-💻 GitHub
+💻 GitHub:https://github.com/ArpitBavankule1/JobTrackr-AI-Based-Job-Recommendation-Platform
