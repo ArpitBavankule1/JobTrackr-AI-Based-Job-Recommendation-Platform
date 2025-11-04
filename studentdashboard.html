@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="studentdashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Student Portal</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i class="fas fa-home"></i>Dashboard</a></li>
+            <li><a href="#elections"><i class="fas fa-vote-yea"></i>Elections</a></li>
+            <li><a href="#health-leave"><i class="fas fa-heartbeat"></i>Health & Leave</a></li>
+            <li><a href="#facility-booking"><i class="fas fa-calendar-check"></i>Facility Booking</a></li>
+            <li><a href="#applications"><i class="fas fa-file-alt"></i>Applications</a></li>
+            <li><a href="#complaints"><i class="fas fa-exclamation-circle"></i>Complaints</a></li>
+            <li><a href="#budget"><i class="fas fa-coins"></i>Budget & Sponsorships</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <!-- Header -->
+        <header>
+            <h1>Dashboard</h1>
+            <div class="user-profile">
+                <span>John Doe</span>
+                <img src="https://via.placeholder.com/50" alt="Profile Picture">
+            </div>
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </header>
+
+       <!-- Election System -->
+<section id="elections" class="section">
+    <h2><i class="fas fa-vote-yea"></i> Student Election System</h2>
+
+    <!-- Candidate Profiles -->
+    <div class="card">
+        <h3>Candidate Profiles</h3>
+        <div class="candidates-grid">
+            <!-- Candidate 1 -->
+            <div class="candidate">
+                <img src="mirror photo.jpg" alt="Candidate A">
+                <div class="candidate-info">
+                    <h4>Candidate A</h4>
+                    <p><strong>Position:</strong> President</p>
+                    <p><strong>Slogan:</strong> "For a Better Tomorrow!"</p>
+                    <button class="vote-btn" data-candidate="A">Vote Now</button>
+                </div>
+            </div>
+            <!-- Candidate 2 -->
+            <div class="candidate">
+                <img src="https://via.placeholder.com/100" alt="Candidate B">
+                <div class="candidate-info">
+                    <h4>Candidate B</h4>
+                    <p><strong>Position:</strong> Vice President</p>
+                    <p><strong>Slogan:</strong> "Change Starts Here!"</p>
+                    <button class="vote-btn" data-candidate="B">Vote Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Results -->
+    <div class="card">
+        <h3>Live Election Results</h3>
+        <div class="live-results">
+            <!-- Candidate A Progress -->
+            <div class="result">
+                <span>Candidate A</span>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-a" style="width: 60%;">60%</div>
+                </div>
+            </div>
+            <!-- Candidate B Progress -->
+            <div class="result">
+                <span>Candidate B</span>
+                <div class="progress-bar">
+                    <div class="progress" id="progress-b" style="width: 40%;">40%</div>
+                </div>
+            </div>
+        </div>
+        <p class="total-votes">Total Votes: <span id="total-votes">100</span></p>
+    </div>
+</section>
+
+        <!-- Health & Leave Notifications -->
+        <section id="health-leave" class="section">
+            <h2><i class="fas fa-heartbeat"></i> Health & Leave Notifications</h2>
+            <div class="card">
+                <h3>Recent Notifications</h3>
+                <ul>
+                    <li>John Doe reported sick on Oct 10.</li>
+                    <li>Jane Doe left campus on Oct 12.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Facility Booking System -->
+        <section id="facility-booking" class="section">
+            <h2><i class="fas fa-calendar-check"></i> Campus Facility Booking</h2>
+            <div class="card">
+                <h3>Book a Facility</h3>
+                <form>
+                    <label for="facility">Facility:</label>
+                    <select id="facility">
+                        <option>Tennis Court</option>
+                        <option>Auditorium</option>
+                    </select>
+                    <label for="date">Date:</label>
+                    <input type="date" id="date">
+                    <button type="submit" class="hero-btn">Book Now</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Application & Approval System -->
+        <section id="applications" class="section">
+            <h2><i class="fas fa-file-alt"></i> Application & Approval System</h2>
+            <div class="card">
+                <h3>Submit Application</h3>
+                <form>
+                    <label for="application-type">Type:</label>
+                    <select id="application-type">
+                        <option>Event Organization</option>
+                        <option>Budget Approval</option>
+                        <option>Sponsorship</option>
+                    </select>
+                    <label for="details">Details:</label>
+                    <textarea id="details"></textarea>
+                    <button type="submit" class="hero-btn">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Complaint System -->
+        <section id="complaints" class="section">
+            <h2><i class="fas fa-exclamation-circle"></i> Anonymous Complaint System</h2>
+            <div class="card">
+                <h3>Submit Complaint</h3>
+                <form>
+                    <label for="complaint">Complaint:</label>
+                    <textarea id="complaint"></textarea>
+                    <button type="submit" class="hero-btn">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Budget & Sponsorship Tracking -->
+        <section id="budget" class="section">
+            <h2><i class="fas fa-coins"></i> Budget & Sponsorship Tracking</h2>
+            <div class="card">
+                <h3>Current Budget</h3>
+                <p>Total Funds: ₹1,00,000</p>
+                <p>Expenses: ₹60,000</p>
+                <p>Remaining: ₹40,000</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript for Interactive Elements -->
+    <script>
+        // Hamburger menu toggle
+        const sidebar = document.getElementById('sidebar');
+        const hamburger = document.getElementById('hamburger');
+        const mainContent = document.getElementById('main-content');
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                sidebar.classList.remove('active');
+                mainContent.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

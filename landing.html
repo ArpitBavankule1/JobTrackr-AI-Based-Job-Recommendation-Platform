@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Student</title>
+    <link rel="stylesheet" href="landing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <a href="index.html"><img src="logo.png" alt="Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Academics</a></li>
+                    <li><a href="addmission.html">Admissions</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <div class="text-box">
+            <h1>Welcome to the World's Biggest University</h1>
+            <p>Developing a website for Hackfusion 2.0, a national-level hackathon organized by SGGS Nanded. <br>Our team is using various technologies including HTML, CSS, JavaScript, and more.</p>
+            <a href="#" class="hero-btn">Visit Us to Know More</a>
+        </div>
+    </header>
+    
+    <section class="course">
+        <h1>Courses We Offer</h1>
+        <p>Our institute offers various courses in Engineering such as Computer Science, Mechanical, Production, and more.</p>
+        <div class="row">
+            <div class="course-col">
+                <h3>Degree</h3>
+                <p>We provide undergraduate programs in various engineering disciplines with excellent faculty and modern infrastructure.</p>
+            </div>
+            <div class="course-col">
+                <h3>Post Graduation</h3>
+                <p>Our postgraduate programs offer advanced research opportunities and industry collaborations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="campus">
+        <h1>Our Campus</h1>
+        <p>Our institute is located in the heart of Nanded, offering a unique blend of traditional and modern architecture.</p>
+        <div class="row">
+            <div class="campus-col">
+               <img src="london.png"> 
+               <div class="layer">
+                <h3>LONDON</h3>
+               </div>
+            </div>
+            <div class="campus-col">
+                <img src="newyork.png"> 
+                <div class="layer">
+                 <h3>NEW YORK</h3>
+                </div>
+             </div>
+             <div class="campus-col">
+                <img src="washington.png"> 
+                <div class="layer">
+                 <h3>WASHINGTON</h3>
+                </div>
+             </div>
+        </div>
+    </section>
+
+    <section class="footer">
+        <h4>About Us</h4>
+        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quae, repudiandae?</p>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+        <p>Made with <i class="fa fa-heart-o"></i> by Team_456</p>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+    </script>
+</body>
+</html>

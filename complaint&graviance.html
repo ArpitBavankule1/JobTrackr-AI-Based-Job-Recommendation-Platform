@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints & Grievances</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav>
+            <a href="index.html"><img src="imges/logo.png" alt="Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="elections.html">Elections</a></li>
+                    <li><a href="complaints.html">Complaints</a></li>
+                    <li><a href="approvals.html">Approvals</a></li>
+                    <li><a href="budget.html">Budget</a></li>
+                    <li><a href="booking.html">Facility Booking</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1 class="page-title">Complaints & Grievances</h1>
+    </header>
+
+    <!-- Complaint Submission Form -->
+    <section class="complaint-form">
+        <h2>Submit Your Complaint</h2>
+        <p>All complaints will be moderated before being publicly visible.</p>
+        <form id="complaintForm">
+            <textarea id="complaintText" placeholder="Enter your complaint..." required></textarea>
+            <input type="text" id="studentName" placeholder="Your Name (Optional)">
+            <label><input type="checkbox" id="anonymous"> Submit Anonymously</label>
+            <button type="submit" class="submit-btn">Submit Complaint</button>
+        </form>
+    </section>
+
+    <!-- Public Complaints Section -->
+    <section class="complaint-list">
+        <h2>Public Complaints</h2>
+        <p>Complaints submitted by students and moderated by the board.</p>
+        <div class="complaints-container" id="complaintsContainer">
+            <div class="complaint">
+                <p><strong>Anonymous:</strong> The college Wi-Fi is too slow, making it difficult to access study materials.</p>
+            </div>
+            <div class="complaint">
+                <p><strong>John Doe:</strong> The mess food quality needs improvement. Many students are complaining about hygiene issues.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <h4>About Complaints & Grievances</h4>
+        <p>Your feedback helps improve the college. Submit issues responsibly.</p>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+        <p>Made with <i class="fa fa-heart"></i> by Team_456</p>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        // Handle Complaint Submission
+        document.getElementById("complaintForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            let complaintText = document.getElementById("complaintText").value;
+            let studentName = document.getElementById("studentName").value || "Anonymous";
+            let isAnonymous = document.getElementById("anonymous").checked;
+            
+            if (isAnonymous) {
+                studentName = "Anonymous";
+            }
+
+            // Display complaint in the list
+            let complaintContainer = document.getElementById("complaintsContainer");
+            let newComplaint = document.createElement("div");
+            newComplaint.classList.add("complaint");
+            newComplaint.innerHTML = `<p><strong>${studentName}:</strong> ${complaintText}</p>`;
+            complaintContainer.prepend(newComplaint);
+
+            // Clear form
+            document.getElementById("complaintText").value = "";
+            document.getElementById("studentName").value = "";
+            document.getElementById("anonymous").checked = false;
+        });
+    </script>
+
+</body>
+</html>

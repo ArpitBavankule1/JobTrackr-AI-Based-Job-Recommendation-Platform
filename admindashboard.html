@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admindashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Portal</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i class="fas fa-home"></i>Dashboard</a></li>
+            <li><a href="#elections"><i class="fas fa-vote-yea"></i>Elections</a></li>
+            <li><a href="#faculty-leave"><i class="fas fa-user-tie"></i>Faculty Leave</a></li>
+            <li><a href="#facility-bookings"><i class="fas fa-calendar-check"></i>Facility Bookings</a></li>
+            <li><a href="#applications"><i class="fas fa-file-alt"></i>Applications</a></li>
+            <li><a href="#complaints"><i class="fas fa-exclamation-circle"></i>Complaints</a></li>
+            <li><a href="#budget"><i class="fas fa-coins"></i>Budget Tracking</a></li>
+            <li><a href="#academic-integrity"><i class="fas fa-user-graduate"></i>Academic Integrity</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <!-- Header -->
+        <header>
+            <h1>Admin Dashboard</h1>
+            <div class="user-profile">
+                <span>Admin</span>
+                <img src="https://via.placeholder.com/40" alt="Profile Picture">
+            </div>
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </header>
+
+        <!-- Elections Section -->
+        <section id="elections" class="section">
+            <h2><i class="fas fa-vote-yea"></i> Student Elections</h2>
+            <div class="card">
+                <h3>Current Election: Student Council 2023</h3>
+                <p><strong>Status:</strong> Ongoing</p>
+                <p><strong>Total Votes:</strong> 450</p>
+                <button class="view-results-btn">View Live Results</button>
+            </div>
+        </section>
+
+        <!-- Faculty Leave Notifications Section -->
+        <section id="faculty-leave" class="section">
+            <h2><i class="fas fa-user-tie"></i> Faculty Leave Notifications</h2>
+            <div class="card">
+                <h3>Recent Faculty Leave Requests</h3>
+                <ul>
+                    <li><strong>Dr. Rajesh Kumar</strong> - Leave requested from Feb 25 to Feb 28 (Medical Leave)</li>
+                    <li><strong>Ms. Anjali Sharma</strong> - Leave requested on Feb 22 (Personal Leave)</li>
+                    <li><strong>Prof. Vikram Singh</strong> - Leave requested from Mar 1 to Mar 5 (Conference)</li>
+                </ul>
+                <button class="approve-btn">Approve</button>
+                <button class="reject-btn">Reject</button>
+            </div>
+        </section>
+
+        <!-- Facility Bookings Section -->
+        <section id="facility-bookings" class="section">
+            <h2><i class="fas fa-calendar-check"></i> Facility Bookings</h2>
+            <div class="card">
+                <h3>Pending Approvals</h3>
+                <p><strong>Tennis Court:</strong> Requested by Alice (CSE Dept) for Oct 20, 2023.</p>
+                <button class="approve-btn">Approve</button>
+                <button class="reject-btn">Reject</button>
+            </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section id="applications" class="section">
+            <h2><i class="fas fa-file-alt"></i> Applications</h2>
+            <div class="card">
+                <h3>Pending Applications</h3>
+                <p><strong>Event Organization:</strong> Request for auditorium booking by John Doe.</p>
+                <p><strong>Budget Approval:</strong> Request for ₹50,000 by Jane Doe.</p>
+                <button class="approve-btn">Approve</button>
+                <button class="reject-btn">Reject</button>
+            </div>
+        </section>
+
+        <!-- Complaints Section -->
+        <section id="complaints" class="section">
+            <h2><i class="fas fa-exclamation-circle"></i> Complaints</h2>
+            <div class="card">
+                <h3>Recent Complaints</h3>
+                <p><strong>Issue:</strong> Poor maintenance of library restrooms.</p>
+                <button class="resolve-btn">Mark as Resolved</button>
+            </div>
+        </section>
+
+        <!-- Budget Tracking Section -->
+        <section id="budget" class="section">
+            <h2><i class="fas fa-coins"></i> Budget Tracking</h2>
+            <div class="card">
+                <h3>College Budget</h3>
+                <p><strong>Total Funds:</strong> ₹10,00,000</p>
+                <p><strong>Expenses:</strong> ₹6,00,000</p>
+                <p><strong>Remaining:</strong> ₹4,00,000</p>
+            </div>
+        </section>
+
+        <!-- Academic Integrity Section -->
+        <section id="academic-integrity" class="section">
+            <h2><i class="fas fa-user-graduate"></i> Academic Integrity</h2>
+            <div class="card">
+                <h3>Cheating Cases</h3>
+                <p><strong>Student:</strong> John Doe (CSE Dept)</p>
+                <p><strong>Reason:</strong> Caught using a cheat sheet in exam.</p>
+                <p><strong>Proof:</strong> <a href="#">View Image</a></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript for Interactive Elements -->
+    <script>
+        // Hamburger menu toggle
+        const sidebar = document.getElementById('sidebar');
+        const hamburger = document.getElementById('hamburger');
+        const mainContent = document.getElementById('main-content');
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                sidebar.classList.remove('active');
+                mainContent.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Admission Form</title>
+    <link rel="stylesheet" href="addmission.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Admission Portal</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i class="fas fa-home"></i>Home</a></li>
+            <li><a href="#"><i class="fas fa-info-circle"></i>About</a></li>
+            <li><a href="#"><i class="fas fa-envelope"></i>Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <!-- Header -->
+        <header>
+            <h1>Engineering Admission Form</h1>
+            <div class="user-profile">
+                <span>Admin</span>
+                <img src="https://via.placeholder.com/40" alt="Profile Picture">
+            </div>
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </header>
+
+        <!-- Admission Form -->
+        <form id="admission-form" action="addmission.php" method="post" enctype="multipart/form-data" >
+            <!-- Personal Details -->
+            <section class="section">
+                <h2><i class="fas fa-user"></i> Personal Details</h2>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="full-name">Full Name:</label>
+                        <input type="text" id="full_name" name="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth:</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender:</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address:</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    <!-- Create Password -->
+<div class="form-group">
+    <label for="create-password">Create Password:</label>
+    <input type="password" id="create-password" name="create-password" required>
+</div>
+
+<!-- Confirm Password -->
+<div class="form-group">
+    <label for="confirm-password">Confirm Password:</label>
+    <input type="password" id="confirm-password" name="confirm-password" required>
+</div>
+                </div>
+            </section>
+
+            <!-- Parent/Guardian Details -->
+            <section class="section">
+                <h2><i class="fas fa-users"></i> Parent/Guardian Details</h2>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="father-name">Father's Name:</label>
+                        <input type="text" id="father-name" name="father-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mother-name">Mother's Name:</label>
+                        <input type="text" id="mother-name" name="mother-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guardian-phone">Guardian's Phone Number:</label>
+                        <input type="tel" id="guardian-phone" name="guardian-phone" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Details -->
+            <<section class="section">
+                <h2><i class="fas fa-graduation-cap"></i> Academic Details</h2>
+                <div class="card">
+                    <!-- Entrance Exam Selection -->
+                    <div class="form-group">
+                        <label for="entrance-exam">Entrance Exam Appeared:</label>
+                        <select id="entrance-exam" name="entrance-exam" required onchange="showMarksInput()">
+                            <option value="">Select</option>
+                            <option value="jee-main">JEE Main</option>
+                            <option value="jee-advanced">JEE Advanced</option>
+                            <option value="state-entrance">State Entrance Exam</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- JEE Main Marks Input -->
+                    <div class="form-group" id="jee-main-marks-group" style="display: none;">
+                        <label for="jee-main-marks">JEE Main Marks:</label>
+                        <input type="number" id="jee-main-marks" name="jee-main-marks" min="0" max="360">
+                    </div>
+
+                    <!-- JEE Advanced Marks Input -->
+                    <div class="form-group" id="jee-advanced-marks-group" style="display: none;">
+                        <label for="jee-advanced-marks">JEE Advanced Marks:</label>
+                        <input type="number" id="jee-advanced-marks" name="jee-advanced-marks" min="0" max="360">
+                    </div>
+
+                    <!-- State Entrance Marks Input -->
+                    <div class="form-group" id="state-entrance-marks-group" style="display: none;">
+                        <label for="state-entrance-marks">State Entrance Marks:</label>
+                        <input type="number" id="state-entrance-marks" name="state-entrance-marks" min="0" max="100">
+                    </div>
+
+                    <!-- Other Marks Input -->
+                    <div class="form-group" id="other-marks-group" style="display: none;">
+                        <label for="other-marks">Other Exam Marks:</label>
+                        <input type="number" id="other-marks" name="other-marks" min="0" max="100">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Engineering Specialization -->
+            <section class="section">
+                <h2><i class="fas fa-cogs"></i> Engineering Specialization</h2>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="course">Preferred Branch:</label>
+                        <select id="course" name="course" required>
+                            <option value="">Select</option>
+                            <option value="cse">Computer Science and Engineering (CSE)</option>
+                            <option value="ece">Electronics and Communication Engineering (ECE)</option>
+                            <option value="mech">Mechanical Engineering (ME)</option>
+                            <option value="civil">Civil Engineering (CE)</option>
+                            <option value="eee">Electrical and Electronics Engineering (EEE)</option>
+                            <option value="it">Information Technology (IT)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Document Upload -->
+            <section class="section">
+                <h2><i class="fas fa-file-upload"></i> Document Upload</h2>
+                <div class="card">
+                    <div class="form-group">
+                        <label for="photo">Upload Photo:</label>
+                        <input type="file" id="photo" name="photo" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="marksheet_0th">10th Marksheet:</label>
+                        <input type="file" id="marksheet_10th" name="marksheet_10th" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="marksheet_12th">12th Marksheet:</label>
+                        <input type="file" id="marksheet_12th" name="marksheet_12th" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jee_scorecard">JEE Scorecard:</label>
+                        <input type="file" id="jee_scorecard" name="jee_scorecard" accept=".pdf,.doc,.docx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aadhar">Aadhar Card:</label>
+                        <input type="file" id="aadhar" name="aadhar" accept=".pdf,.doc,.docx" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Declaration -->
+            <section class="section">
+                <h2><i class="fas fa-check-circle"></i> Declaration</h2>
+                <div class="card">
+                    <div class="form-group declaration">
+                        <input type="checkbox" id="declaration" name="declaration" required>
+                        <label for="declaration">I hereby declare that all the information provided is true and accurate to the best of my knowledge.</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- JavaScript for Dynamic Input Fields -->
+    <script>
+        function showMarksInput() {
+            const entranceExam = document.getElementById('entrance-exam').value;
+
+            // Hide all input groups initially
+            document.getElementById('jee-main-marks-group').style.display = 'none';
+            document.getElementById('jee-advanced-marks-group').style.display = 'none';
+            document.getElementById('state-entrance-marks-group').style.display = 'none';
+            document.getElementById('other-marks-group').style.display = 'none';
+
+            // Show the relevant input group based on selection
+            if (entranceExam === 'jee-main') {
+                document.getElementById('jee-main-marks-group').style.display = 'block';
+            } else if (entranceExam === 'jee-advanced') {
+                document.getElementById('jee-advanced-marks-group').style.display = 'block';
+            } else if (entranceExam === 'state-entrance') {
+                document.getElementById('state-entrance-marks-group').style.display = 'block';
+            } else if (entranceExam === 'other') {
+                document.getElementById('other-marks-group').style.display = 'block';
+            }
+        }
+
+        // Hamburger menu toggle
+        const sidebar = document.getElementById('sidebar');
+        const hamburger = document.getElementById('hamburger');
+        const mainContent = document.getElementById('main-content');
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                sidebar.classList.remove('active');
+                mainContent.classList.remove('active');
+            }
+        });
+    </script>
+    </script>
+</body>
+</html>

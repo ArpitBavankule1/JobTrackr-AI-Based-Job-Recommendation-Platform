@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration Dashboard - College Management</title>
+    <link rel="stylesheet" href="administration.css"> <!-- Updated CSS file name -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="administration-header">
+        <nav>
+            <a href="index.html"><img src="logo.png" alt="College Logo"></a>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="manage-students.html">Manage Students</a></li>
+                    <li><a href="manage-teachers.html">Manage Teachers</a></li>
+                    <li><a href="activities.html">College Activities</a></li>
+                    <li><a href="updates.html">College Updates</a></li>
+                    <li><a href="logout.html" class="logout-btn">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="administration-main">
+        <h1>Administration Dashboard</h1>
+        <div class="dashboard-cards">
+            <!-- Manage Students Card -->
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h2>Manage Students</h2>
+                <p>View, add, edit, or delete student records.</p>
+                <a href="addmission.php" class="btn">Go to Students</a>
+            </div>
+
+            <!-- Manage Teachers Card -->
+            <div class="card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h2>Manage Teachers</h2>
+                <p>View, add, edit, or delete teacher records.</p>
+                <a href="addmission.php" class="btn">Go to Teachers</a>
+            </div>
+
+            <!-- College Activities Card -->
+            <div class="card">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>College Activities</h2>
+                <p>Manage upcoming events and activities.</p>
+                <a href="addmission.php" class="btn">Go to Activities</a>
+            </div>
+
+            <!-- College Updates Card -->
+            <div class="card">
+                <i class="fas fa-bullhorn"></i>
+                <h2>College Updates</h2>
+                <p>Post and manage updates for students and teachers.</p>
+                <a href="addmission.php" class="btn">Go to Updates</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="administration-footer">
+        <p>&copy; 2023 College Name. All rights reserved.</p>
+    </footer>
+</body>
+</html>

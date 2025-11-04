@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Complaint</title>
+    <link rel="stylesheet" href="complaint.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="complaint-header">
+        <nav>
+            <a href="index.html"><img src="logo.png" alt="College Logo"></a>
+            <div class="nav-links">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="../facilities/facilities.html">Facilities</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+        <h1>Submit a Complaint</h1>
+    </header>
+
+    <main class="complaint-main">
+        <form id="complaintForm">
+            <div class="form-group">
+                <label for="student_name">Your Name:</label>
+                <input type="text" id="student_name" name="student_name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="student_email">Your Email:</label>
+                <input type="email" id="student_email" name="student_email" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="complaint_type">Complaint Type:</label>
+                <select id="complaint_type" name="complaint_type" required>
+                    <option value="" disabled selected>Select a complaint type</option>
+                    <option value="Library">Library not open on time</option>
+                    <option value="Mess">Mess not providing proper food</option>
+                    <option value="Teacher">Teacher not teaching properly</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="complaint_details">Complaint Details:</label>
+                <textarea id="complaint_details" name="complaint_details" rows="5" placeholder="Describe your complaint in detail" required></textarea>
+            </div>
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+
+        <div id="successMessage" class="success-message" style="display: none;">
+            <p>Your complaint has been submitted successfully!</p>
+        </div>
+    </main>
+
+    <footer class="complaint-footer">
+        <p>&copy; 2023 College Name. All rights reserved.</p>
+    </footer>
+
+    <script src="complaint.js"></script>
+</body>
+</html>

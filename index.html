@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Elections</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav>
+            <a href="index.html"><img src="logo.png" alt="Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="elections.html">Elections</a></li>
+                    <li><a href="complaints.html">Complaints</a></li>
+                    <li><a href="approvals.html">Approvals</a></li>
+                    <li><a href="budget.html">Budget</a></li>
+                    <li><a href="booking.html">Facility Booking</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1 class="page-title" style="padding-top: 20%;">Student Elections</h1>
+    </header>
+
+    <!-- Candidate Profiles -->
+    <section class="election">
+        <h2>Meet the Candidates</h2>
+        <p>Vote for your next student leader!</p>
+        <div class="row">
+            <div class="candidate">
+                <img src="candidate1.jpg" alt="Candidate 1">
+                <h3>John Doe</h3>
+                <p>Committed to transparency and student rights.</p>
+                <button class="vote-btn">Vote</button>
+            </div>
+            <div class="candidate">
+                <img src="candidate2.jpg" alt="Candidate 2">
+                <h3>Jane Smith</h3>
+                <p>Focused on better facilities and student welfare.</p>
+                <button class="vote-btn">Vote</button>
+            </div>
+            <div class="candidate">
+                <img src="candidate3.jpeg" alt="Candidate 3">
+                <h3>Michael Lee</h3>
+                <p>Advocating for academic excellence and innovation.</p>
+                <button class="vote-btn">Vote</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Election Results -->
+    <section class="results">
+        <h2>Live Election Results</h2>
+        <p>See the latest voting trends.</p>
+        <div class="progress">
+            <div class="progress-bar" id="candidate1" style="width: 40%;">John Doe - 40%</div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="candidate2" style="width: 35%;">Jane Smith - 35%</div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="candidate3" style="width: 25%;">Michael Lee - 25%</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <h4>About Elections</h4>
+        <p>Fair and transparent student elections to select your leaders.</p>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+        <p>Made with <i class="fa fa-heart"></i> by Team_456</p>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+        // Fetch candidates from the backend
+fetch("http://localhost:5000/api/elections/candidates")
+    .then((response) => response.json())
+    .then((data) => {
+        const candidatesContainer = document.querySelector(".row");
+        data.forEach((candidate) => {
+            candidatesContainer.innerHTML += `
+                <div class="candidate">
+                    <img src="${candidate.image}" alt="${candidate.name}">
+                    <h3>${candidate.name}</h3>
+                    <p>${candidate.description}</p>
+                    <button class="vote-btn" onclick="voteForCandidate('${candidate._id}')">Vote</button>
+                </div>
+            `;
+        });
+    });
+
+// Function to vote for a candidate
+function voteForCandidate(candidateId) {
+    fetch(`http://localhost:5000/api/elections/candidates/${candidateId}/vote`, {
+        method: "POST",
+    })
+        .then((response) => response.json())
+        .then((data) => {
+            alert("Vote recorded!");
+            location.reload(); // Refresh the page to update results
+        });
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+/* Background Image */
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('background.jpg'); /* Add your background image here */
+    background-size: cover;
+    background-position: center;
+    z-index: -1; /* Place behind other content */
+}
+
+.header nav img {
+    width: 170px;
+}
+
+.nav-links {
+    flex: 1;
+    text-align: right;
+}
+
+.nav-links ul {
+    list-style: none;
+}
+
+.nav-links ul li {
+    display: inline-block;
+    padding: 8px 12px;
+}
+
+.nav-links ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.5s;
+}
+
+.nav-links ul li a:hover {
+    color: #f44336;
+}
+
+/* Menu Toggle Icons */
+.fa-bars, .fa-times {
+    display: none; /* Hide by default */
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 0 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content {
+    max-width: 800px;
+    background: rgba(0, 0, 0, 0.6); /* Semi-transparent background for text */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #fff; /* White text for better readability */
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: #fff; /* White text for better readability */
+}
+
+/* Contact Info Styling */
+.contact-info {
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.contact-item i {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    color: #ff5722; /* Orange color for icons */
+}
+
+.contact-item p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff; /* White text for better readability */
+}
+
+/* Form Container */
+.form-container {
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background */
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px); /* Blur effect for modern look */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+}
+
+/* Contact Form Styling */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-group {
+    width: 100%;
+    max-width: 400px; /* Limit width for better readability */
+    margin-bottom: 20px;
+    text-align: left; /* Align labels and inputs to the left */
+}
+
+.form-group label {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    display: block; /* Ensure labels are above inputs */
+    color: #fff; /* White text for better readability */
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
+    color: #333; /* Dark text for better readability */
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.cta-btn {
+    background-color: #ff5722; /* Orange color for the button */
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #e64a19; /* Darker shade on hover */
+}
+
+/* Success Message */
+.success-message {
+    display: none; /* Hidden by default */
+    background: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    margin-top: 20px;
+    text-align: center;
+}
+
+.success-message p {
+    font-size: 1.2rem;
+    color: #333; /* Dark text for better readability */
+}
+
+/* Responsive Design for Header */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -200px; /* Hide off-screen */
+        height: 100vh;
+        width: 200px;
+        background: rgba(4, 9, 30, 0.9); /* Semi-transparent background */
+        backdrop-filter: blur(10px); /* Blur effect */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.3s ease;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links ul li {
+        margin: 15px 0;
+    }
+
+    .fa-bars, .fa-times {
+        display: block; /* Show toggle icons */
+    }
+
+    .fa-times {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+
+    .nav-links.active {
+        right: 0; /* Show menu */
+    }
+}
